@@ -33,12 +33,12 @@ svg.i{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-widt
 .cv-btn:active{transform:scale(.95)}
 .cv-btn.s{inset-inline-start:12px}
 .cv-btn.e{inset-inline-end:12px}
-.id{position:relative;display:flex;gap:12px;margin:-34px 16px 0;align-items:flex-start}
-/* Small logo on plain black: the black frame blends into the logo's own black background. */
-.logo{flex:none;width:68px;height:68px;border-radius:50%;background:#0c0b0b;display:grid;place-items:center;box-shadow:0 0 0 3px #0c0b0b,0 4px 14px rgba(20,26,15,.22);overflow:hidden}
-.logo img{width:86%;height:86%;object-fit:cover;border-radius:50%}
+.id{position:relative;display:flex;gap:14px;margin:-44px 16px 0;align-items:flex-start}
+/* The logo sits a little smaller inside its square; the black around it matches the logo's own background. */
+.logo{flex:none;width:88px;height:88px;border-radius:20px;background:#131313;border:4px solid #fff;box-shadow:0 4px 16px rgba(20,26,15,.18);overflow:hidden;display:grid;place-items:center}
+.logo img{width:78%;height:78%;object-fit:contain}
 /* Name, subline and status share one column, one start edge and one type scale (24 / 14 / 14). */
-.ttl{flex:1;min-width:0;padding-top:40px}
+.ttl{flex:1;min-width:0;padding-top:52px}
 .ttl h1{font-size:24px;font-weight:800;line-height:1.4}
 .ttl h1 .nm{white-space:nowrap}
 .ttl h1 .pl{white-space:nowrap;font-size:16px;font-weight:700;color:var(--ink-2)}
