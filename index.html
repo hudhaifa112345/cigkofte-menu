@@ -24,7 +24,7 @@
 <link rel="preload" href="fonts/tm-Bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/tm-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="img/cover.webp" as="image" fetchpriority="high">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=6">
 </head>
 <body>
 <svg class="sprite" width="0" height="0" aria-hidden="true">
@@ -50,19 +50,18 @@
     <header class="hero">
       <div class="cover">
         <img id="cover-img" src="img/cover.webp" alt="" width="800" height="400" fetchpriority="high" decoding="async">
-        <a class="cv-btn s" id="wa-top" target="_blank" rel="noopener"><svg class="i"><use href="#i-chat"/></svg>واتساب</a>
-        <button type="button" class="cv-btn e" id="share"><svg class="i"><use href="#i-share"/></svg>مشاركة</button>
+        <a class="cv-btn s" id="wa-top" target="_blank" rel="noopener">واتساب</a>
+        <button type="button" class="cv-btn e" id="share">مشاركة</button>
       </div>
       <div class="id">
         <div class="logo"><img id="logo" src="assets/logo.webp" alt="شعار چي كفتة" width="80" height="80"></div>
         <div class="ttl"><h1 id="r-name"></h1><p class="br" id="r-tag"></p></div>
       </div>
-      <p class="claim" id="r-claim"></p>
       <div class="info">
         <span class="pill open" id="r-open">مفتوح الآن</span>
         <span class="pill"><svg class="i"><use href="#i-clock"/></svg><span id="r-hours"></span></span>
-        <a class="pill wide addr" id="r-addr" target="_blank" rel="noopener"><svg class="i"><use href="#i-pin"/></svg><span class="addr-t"><b id="r-a1"></b><small id="r-a2"></small></span><span class="go">الخريطة</span></a>
-        <a class="pill wide call" id="r-tel"><svg class="i"><use href="#i-phone"/></svg><span>اتصل بينا</span><bdi id="r-phone"></bdi></a>
+        <span class="pill wide"><svg class="i"><use href="#i-pin"/></svg><span id="r-addr"></span></span>
+        <a class="pill wide call" id="r-tel"><svg class="i"><use href="#i-phone"/></svg><bdi id="r-phone"></bdi></a>
       </div>
     </header>
 
@@ -169,7 +168,7 @@
   </div>
 </dialog>
 
-<script src="data.js"></script>
-<script src="app.js"></script>
+<script src="data.js?v=6"></script>
+<script src="app.js?v=6"></script>
 </body>
 </html>

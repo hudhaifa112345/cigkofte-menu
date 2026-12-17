@@ -26,36 +26,29 @@ svg.i{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-widt
 [hidden]{display:none!important}
 .num{font-variant-numeric:tabular-nums}
 
-/* ---------- Hero: cover photo, logo card, name, then the facts a customer needs ---------- */
+/* ---------- Hero: same layout as the reference menu. Heights come from padding + line-height, so no letter is cut or overlaps. ---------- */
 .cover{position:relative;height:150px;background:#2a2b24;border-radius:0 0 22px 22px;overflow:hidden}
 .cover>img{width:100%;height:100%;object-fit:cover}
-.cv-btn{position:absolute;top:12px;display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;font-size:13px;font-weight:700;line-height:1.6;color:var(--ink);background:rgba(255,255,255,.92);box-shadow:0 1px 6px rgba(20,26,15,.2);transition:transform .15s var(--ease)}
-.cv-btn svg.i{width:16px;height:16px}
+.cv-btn{position:absolute;top:12px;padding:4px 14px;border-radius:999px;font-size:13px;font-weight:700;line-height:1.6;color:var(--ink);background:rgba(255,255,255,.92);box-shadow:0 1px 6px rgba(20,26,15,.2);transition:transform .15s var(--ease)}
 .cv-btn:active{transform:scale(.95)}
 .cv-btn.s{inset-inline-start:12px}
 .cv-btn.e{inset-inline-end:12px}
 .id{position:relative;display:flex;gap:14px;margin:-44px 16px 0;align-items:flex-start}
 .logo{flex:none;width:88px;height:88px;border-radius:20px;background:#000;border:4px solid #fff;box-shadow:0 4px 16px rgba(20,26,15,.18);overflow:hidden}
 .logo img{width:100%;height:100%;object-fit:cover;border-radius:16px}
-.ttl{flex:1;min-width:0;padding-top:50px}
-.ttl h1{font-size:25px;font-weight:800;line-height:1.35}
-.ttl .br{font-size:14px;line-height:1.6;color:var(--muted)}
-.claim{margin:12px 16px 0;font-size:15px;font-weight:700;line-height:1.6;color:var(--cta)}
-.info{display:flex;flex-wrap:wrap;gap:8px;margin:10px 16px 0}
-.pill{display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:13.5px;line-height:1.6;color:var(--ink-2)}
+.ttl{flex:1;min-width:0;padding-top:56px}
+.ttl h1{font-size:24px;font-weight:800;line-height:1.5}
+.ttl .br{margin-top:2px;font-size:14px;line-height:1.6;color:var(--muted)}
+.info{display:flex;flex-wrap:wrap;gap:8px;margin:14px 16px 0}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:3px 11px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:13.5px;line-height:1.7;color:var(--ink-2)}
 .pill.open{background:#e4f6ec;border-color:transparent;color:var(--ok);font-weight:700}
 .pill.open::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
 .pill svg.i{width:16px;height:16px;color:var(--muted)}
-.pill.wide{width:100%;border-radius:14px;padding:9px 12px;gap:10px}
-.addr-t{flex:1;min-width:0;display:flex;flex-direction:column}
-.addr-t b{font-size:14px;font-weight:700;color:var(--ink);line-height:1.6}
-.addr-t small{font-size:12.5px;color:var(--muted);line-height:1.6}
-.pill .go{flex:none;font-size:12.5px;font-weight:700;color:var(--brand);background:var(--tint);padding:2px 10px;border-radius:999px}
-.pill.call{justify-content:center;color:var(--brand);font-weight:700}
+.pill.wide{width:100%;border-radius:14px;padding:7px 12px}
+.pill.call{justify-content:center;color:var(--brand);font-weight:700;transition:transform .14s var(--ease)}
 .pill.call svg.i{color:var(--brand)}
+.pill.call:active{transform:scale(.98)}
 .pill bdi{direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums}
-.pill.wide:active{transform:scale(.98)}
-.pill.wide{transition:transform .14s var(--ease)}
 
 /* ---------- Order type, search ---------- */
 .seg{position:relative;display:grid;grid-template-columns:1fr 1fr;padding:4px;background:#ebe9e1;border-radius:14px;isolation:isolate}

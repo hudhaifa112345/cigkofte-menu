@@ -44,14 +44,12 @@
   document.title = `${R.name} – المنيو`;
   $('#r-name').textContent = R.name;
   $('#r-tag').textContent = R.tagline || '';
-  $('#r-claim').textContent = R.claim || ''; $('#r-claim').hidden = !R.claim;
   $('#r-hours').textContent = R.hours || '';
   $('#r-open').hidden = !R.open24;
   if (R.cover) $('#cover-img').src = R.cover; else $('#cover-img').remove();
   $('#wa-top').href = `https://wa.me/${R.whatsapp}`;
-  $('#r-addr').href = R.mapsUrl;
-  $('#r-a1').textContent = R.address.line1; $('#r-a2').textContent = R.address.line2;
-  $('#r-phone').textContent = R.phoneDisplay; $('#r-tel').href = 'tel:' + R.phone; $('#r-tel').setAttribute('aria-label', 'اتصل بينا ' + R.phoneDisplay);
+  $('#r-addr').textContent = R.address;
+  $('#r-phone').textContent = R.phoneDisplay; $('#r-tel').href = 'tel:' + R.phone; $('#r-tel').setAttribute('aria-label', 'اتصال ' + R.phoneDisplay);
   $('#share').addEventListener('click', async () => {
     const data = { title: R.name, text: `منيو ${R.name}`, url: location.href.split('#')[0] };
     try {
