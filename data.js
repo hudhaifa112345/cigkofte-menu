@@ -6,7 +6,7 @@ window.RESTAURANT = {
   name: 'چي كفتة',
   tagline: 'نكهة تركية · لمسة عراقية',
   claim: 'أول چي كفتة تركية في بغداد',
-  hours: 'مفتوح 24 ساعة',
+  hours: '24 ساعة يومياً',
   open24: true,
   address: { line1: 'حي الإدريسي، شارع فلسطين', line2: 'قرب حسينية أحمد الوائلي · بغداد' },
   mapsUrl: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('حسينية أحمد الوائلي، حي الإدريسي، شارع فلسطين، بغداد'),
@@ -15,7 +15,7 @@ window.RESTAURANT = {
   whatsapp: '9647750545444',
   countryCode: '+964',
   currency: 'د.ع',
-  logo: 'assets/logo.jpg',
+  logo: 'assets/logo.webp',
   cover: 'img/cover.webp',
   orderTypes: ['pickup', 'delivery'],
   theme: {

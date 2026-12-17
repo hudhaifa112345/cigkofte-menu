@@ -47,14 +47,12 @@
   $('#r-claim').textContent = R.claim || ''; $('#r-claim').hidden = !R.claim;
   $('#r-hours').textContent = R.hours || '';
   $('#r-open').hidden = !R.open24;
-  $('#logo').src = R.logo; $('#logo').alt = `شعار ${R.name}`;
-  if (R.cover) $('#cover-img').src = R.cover; else $('.hero-media').remove();
-  $('#a-call').href = 'tel:' + R.phone; $('#a-call').setAttribute('aria-label', 'اتصال ' + R.phoneDisplay);
-  $('#a-map').href = R.mapsUrl;
-  $('#a-wa').href = `https://wa.me/${R.whatsapp}`;
+  if (R.cover) $('#cover-img').src = R.cover; else $('#cover-img').remove();
+  $('#wa-top').href = `https://wa.me/${R.whatsapp}`;
   $('#r-addr').href = R.mapsUrl;
   $('#r-a1').textContent = R.address.line1; $('#r-a2').textContent = R.address.line2;
-  $('#a-share').addEventListener('click', async () => {
+  $('#r-phone').textContent = R.phoneDisplay; $('#r-tel').href = 'tel:' + R.phone; $('#r-tel').setAttribute('aria-label', 'اتصل بينا ' + R.phoneDisplay);
+  $('#share').addEventListener('click', async () => {
     const data = { title: R.name, text: `منيو ${R.name}`, url: location.href.split('#')[0] };
     try {
       if (navigator.share) await navigator.share(data);
@@ -64,23 +62,36 @@
 
   /* ---------- order type ---------- */
   const TYPES = {
-    pickup: { label: 'استلام من داخل المطعم', sub: 'تطلب من طاولتك أو تستلمه من الكاشير', icon: 'store', msg: 'استلام من داخل المطعم' },
-    delivery: { label: 'توصيل إلى بيتك', sub: 'نوصله لباب بيتك، والأجرة تتأكد على واتساب', icon: 'home', msg: 'توصيل إلى البيت' }
+    pickup: { label: 'استلام من داخل المطعم', sub: 'تطلب من طاولتك أو تستلمه من الكاشير', hint: 'تطلب من طاولتك أو تستلم طلبك من الكاشير.', icon: 'store', msg: 'استلام من داخل المطعم' },
+    delivery: { label: 'توصيل إلى بيتك', sub: 'نوصله لباب بيتك، والأجرة تتأكد على واتساب', hint: 'نوصل طلبك لباب بيتك، وأجرة التوصيل تتأكد على واتساب.', icon: 'home', msg: 'توصيل إلى البيت' }
   };
-  function renderTypes() {
+  // Built once; switching only moves the sliding thumb and swaps the line under it, so the change is felt.
+  $$('.seg').forEach((el) => {
+    el.innerHTML = R.orderTypes.map((k) => `<button type="button" data-type="${k}">${icon(TYPES[k].icon)}<span>${TYPES[k].label}</span></button>`).join('');
+  });
+  $('#co-types').innerHTML = R.orderTypes.map((k) => `
+    <label class="type"><input type="radio" name="otype" value="${k}">
+      <span class="ic">${icon(TYPES[k].icon)}</span>
+      <span class="tt"><b>${TYPES[k].label}</b><small>${TYPES[k].sub}</small></span>
+      <span class="dot" aria-hidden="true"></span></label>`).join('');
+  const hint = $('#seg-hint');
+  let hintT;
+  function paintTypes(animate) {
     $$('.seg').forEach((el) => {
-      el.innerHTML = R.orderTypes.map((k) => `<button type="button" data-type="${k}" aria-pressed="${state.type === k}" class="${state.type === k ? 'on' : ''}">${TYPES[k].label}</button>`).join('');
+      el.dataset.i = R.orderTypes.indexOf(state.type);
+      $$('button', el).forEach((b) => { const on = b.dataset.type === state.type; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
     });
-    $('#co-types').innerHTML = R.orderTypes.map((k) => `
-      <label class="type"><input type="radio" name="otype" value="${k}" ${state.type === k ? 'checked' : ''}>
-        <span class="ic">${icon(TYPES[k].icon)}</span>
-        <span class="tt"><b>${TYPES[k].label}</b><small>${TYPES[k].sub}</small></span>
-        <span class="dot" aria-hidden="true"></span></label>`).join('');
+    $$('#co-types input').forEach((r) => { r.checked = r.value === state.type; });
+    const txt = TYPES[state.type].hint;
+    clearTimeout(hintT);
+    if (!animate || reduced) { hint.textContent = txt; hint.classList.remove('swap'); return; }
+    hint.classList.add('swap');
+    hintT = setTimeout(() => { hint.textContent = txt; hint.classList.remove('swap'); }, 160);
   }
-  function setType(k) { if (!TYPES[k] || state.type === k) return; state.type = k; save(); renderTypes(); syncCheckout(); }
+  function setType(k) { if (!TYPES[k] || state.type === k) return; state.type = k; save(); paintTypes(true); syncCheckout(); }
   document.addEventListener('click', (e) => { const b = e.target.closest('.seg button[data-type]'); if (b) setType(b.dataset.type); });
   $('#co-types').addEventListener('change', (e) => { if (e.target.name === 'otype') setType(e.target.value); });
-  renderTypes();
+  paintTypes(false);
 
   /* ---------- menu ---------- */
   const priceHtml = (it) => {
@@ -88,9 +99,10 @@
       return `<span class="vlist">${it.variants.map((x) => `<span><span>${esc(x.short || x.name)}</span><b>${money(x.price)}</b></span>`).join('')}</span>`;
     return typeof it.price === 'number' ? `<span class="price">${money(it.price)}</span>` : '<span class="price na">السعر عند الكاشير</span>';
   };
+  const thumb = (src) => (src && src.startsWith('img/') ? 'img/t/' + src.slice(4) : src);
   const img = (src, w, alt = '') => src ? `<img src="${esc(src)}" alt="${esc(alt)}" width="${w}" height="${w}" loading="lazy" decoding="async">` : '';
 
-  $('#cats-row').innerHTML = R.categories.map((c) => `<a href="#c-${esc(c.id)}" data-cat="${esc(c.id)}">${img(c.img, 34)}<span>${esc(c.name)}</span></a>`).join('');
+  $('#cats-row').innerHTML = R.categories.map((c) => `<a href="#c-${esc(c.id)}" data-cat="${esc(c.id)}">${img(thumb(c.img), 34)}<span>${esc(c.name)}</span></a>`).join('');
   $('#menu').innerHTML = R.categories.map((c) => `
     <section class="sec" id="c-${esc(c.id)}" aria-labelledby="h-${esc(c.id)}">
       <div class="sec-h"><h2 id="h-${esc(c.id)}">${esc(c.name)}</h2>${c.items.length > 1 ? `<span class="cnt">${count(c.items.length)}</span>` : ''}</div>
@@ -99,7 +111,7 @@
         <article class="card${it.variants ? ' has-v' : ''}" data-id="${esc(it.id)}" data-text="${esc([it.name, it.desc, ...(it.variants || []).map((x) => x.name)].join(' ').toLowerCase())}">
           <button type="button" class="card-main" data-open="${esc(it.id)}" aria-label="${esc(it.name)}">
             <span class="txt"><span class="nm">${esc(it.name)}</span>${it.desc ? `<span class="desc">${esc(it.desc)}</span>` : ''}<span class="pr-row">${priceHtml(it)}</span></span>
-            <span class="pic">${img(it.img, 104)}</span>
+            <span class="pic">${img(thumb(it.img), 104)}</span>
           </button>${orderable(it) ? `<button type="button" class="add" data-add="${esc(it.id)}" aria-label="أضف ${esc(it.name)}">${icon('plus')}</button>` : ''}
         </article>`).join('')}</div>
     </section>`).join('') + '<p class="empty-search" id="no-res" hidden>ما لقينا شي بهذا الاسم.</p>';
@@ -149,7 +161,6 @@
   });
 
   /* ---------- sheets ---------- */
-  let lockY = 0;
   function openSheet(d) {
     if (d.open) return;
     d.classList.remove('out');
@@ -258,7 +269,7 @@
   }
   const lineHtml = (l, i) => {
     const it = items.get(l.id), u = unit(it, l.v), sub = [vName(it, l.v), `${money(u)} للطبق`].filter(Boolean).join(' · ');
-    return `<li class="ln"><span class="th">${img(it.img, 58)}</span>
+    return `<li class="ln"><span class="th">${img(thumb(it.img), 58)}</span>
       <span class="ln-t"><b>${esc(it.name)}</b><small>${esc(sub)}</small></span>
       <span class="ln-r"><b class="ln-p">${money(u * l.qty)}</b>
         <span class="qty sm"><button type="button" data-q="-1" data-i="${i}" class="${l.qty === 1 ? 'del' : ''}" aria-label="${l.qty === 1 ? 'حذف' : 'إنقاص'}">${icon(l.qty === 1 ? 'trash' : 'minus')}</button><b>${l.qty}</b><button type="button" data-q="1" data-i="${i}" aria-label="زيادة">${icon('plus')}</button></span>
@@ -375,4 +386,7 @@
   $('.back').addEventListener('click', (e) => { e.preventDefault(); location.hash = ''; });
   addEventListener('hashchange', route);
   route();
+
+  /* ---------- keep files on the phone so the next visit opens at once, even on a weak line ---------- */
+  if ('serviceWorker' in navigator && location.protocol === 'https:') addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
 })();
