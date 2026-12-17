@@ -103,11 +103,11 @@ window.RESTAURANT = {
       ]
     },
     {
-      id: 'snacks', name: 'سناكس', img: 'img/takis.webp', desc: 'أسعارها عند الكاشير.',
+      id: 'snacks', name: 'سناكس', img: 'img/takis.webp', desc: 'كل كيس بـ 1,000 دينار.',
       items: [
-        { id: 'takis', name: 'تاكيز الأزرق', img: 'img/takis.webp', desc: 'رولات ذرة حارة بنكهة الليمون.', price: null },
-        { id: 'cheetos', name: 'شيتوز حار نار', img: 'img/cheetos.webp', desc: 'كرات جبن مقرمشة وحارة.', price: null },
-        { id: 'doritos', name: 'دوريتوز الأخضر', img: 'img/doritos.webp', desc: 'رقائق ذرة بنكهة الأعشاب.', price: null }
+        { id: 'takis', name: 'تاكيز الأزرق', img: 'img/takis.webp', desc: 'رولات ذرة حارة بنكهة الليمون.', price: 1000 },
+        { id: 'cheetos', name: 'شيتوز حار نار', img: 'img/cheetos.webp', desc: 'كرات جبن مقرمشة وحارة.', price: 1000 },
+        { id: 'doritos', name: 'دوريتوز الأخضر', img: 'img/doritos.webp', desc: 'رقائق ذرة بنكهة الأعشاب.', price: 1000 }
       ]
     }
   ]
