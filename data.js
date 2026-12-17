@@ -4,6 +4,7 @@
 window.RESTAURANT = {
   slug: 'cigkofte',
   name: 'چي كفتة',
+  place: 'العراق / شارع فلسطين',
   tagline: 'أول چي كفتة تركية في بغداد',
   hours: '24 ساعة يومياً',
   open24: true,

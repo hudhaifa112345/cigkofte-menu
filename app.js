@@ -66,7 +66,11 @@
 
   /* ---------- hero ---------- */
   document.title = `${R.name} – المنيو`;
-  $('#r-name').textContent = R.name;
+  { // name and place each stay whole; on a narrow phone the place drops to its own line
+    const h = $('#r-name'), nm = document.createElement('span');
+    nm.className = 'nm'; nm.textContent = R.name; h.replaceChildren(nm);
+    if (R.place) { const pl = document.createElement('span'); pl.className = 'pl'; pl.textContent = R.place; h.append(' ', pl); }
+  }
   $('#r-tag').textContent = R.tagline || '';
   $('#r-hours').textContent = R.hours || '';
   $('#r-open').hidden = !R.open24;

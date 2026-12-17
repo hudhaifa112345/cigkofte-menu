@@ -33,12 +33,16 @@ svg.i{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-widt
 .cv-btn:active{transform:scale(.95)}
 .cv-btn.s{inset-inline-start:12px}
 .cv-btn.e{inset-inline-end:12px}
-.id{position:relative;display:flex;gap:14px;margin:-44px 16px 0;align-items:flex-start}
-.logo{flex:none;width:88px;height:88px;border-radius:20px;background:#000;border:4px solid #fff;box-shadow:0 4px 16px rgba(20,26,15,.18);overflow:hidden}
-.logo img{width:100%;height:100%;object-fit:cover;border-radius:16px}
+.id{position:relative;display:flex;gap:12px;margin:-34px 16px 0;align-items:flex-start}
+/* Small logo on plain black: the black frame blends into the logo's own black background. */
+.logo{flex:none;width:68px;height:68px;border-radius:50%;background:#0c0b0b;display:grid;place-items:center;box-shadow:0 0 0 3px #0c0b0b,0 4px 14px rgba(20,26,15,.22);overflow:hidden}
+.logo img{width:86%;height:86%;object-fit:cover;border-radius:50%}
 /* Name, subline and status share one column, one start edge and one type scale (24 / 14 / 14). */
-.ttl{flex:1;min-width:0;padding-top:52px}
+.ttl{flex:1;min-width:0;padding-top:40px}
 .ttl h1{font-size:24px;font-weight:800;line-height:1.4}
+.ttl h1 .nm{white-space:nowrap}
+.ttl h1 .pl{white-space:nowrap;font-size:16px;font-weight:700;color:var(--ink-2)}
+.ttl h1 .pl::before{content:"·";margin:0 7px;color:var(--cta);font-weight:800}
 .ttl .br{font-size:14px;line-height:1.6;color:var(--ink-2)}
 .st{display:flex;align-items:center;flex-wrap:wrap;gap:0 8px;margin-top:2px;font-size:14px;line-height:1.6;color:var(--muted)}
 .st .open{display:inline-flex;align-items:center;gap:6px;color:var(--ok);font-weight:700}
