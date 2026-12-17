@@ -16,6 +16,10 @@ window.RESTAURANT = {
   logo: 'assets/logo.webp',
   cover: 'img/cover.webp',
   orderTypes: ['pickup', 'delivery'],
+  // After sending, the customer can edit or cancel the order for this many minutes; after that the kitchen starts.
+  cancelMinutes: 5,
+  // Delivery area and fee range; the exact fee is confirmed on WhatsApp.
+  delivery: { area: 'جانب الرصافة من بغداد فقط', from: 1500, to: 7000 },
   theme: {
     // From the logo: deep green (prices, active states) and burnt orange (add, cart, confirm).
     bg: '#f7f6f2', card: '#fff', ink: '#15180f', ink2: '#3a3f33', muted: '#62665a', line: '#e7e5dd',
@@ -33,6 +37,21 @@ window.RESTAURANT = {
             { name: 'ثلاث أرباع الكيلو (750 غرام)', short: 'ثلاث أرباع', price: 15000 },
             { name: 'كيلو كامل (1000 غرام)', short: 'كيلو', price: 20000 }
           ] }
+      ]
+    },
+    {
+      id: 'midye', name: 'المحار بالوزن', img: 'img/midye.webp', desc: 'محار محشي على الطريقة التركية، مستورد من إزمير وطازج يومياً. طعم البحر… على أصوله.',
+      items: [
+        { id: 'midye', name: 'محار محشي بالوزن', img: 'img/midye.webp',
+          desc: 'محار من إزمير محشي رز متبّل، ويا ليمون طازج.', variantLabel: 'اختار الوزن',
+          variants: [
+            { name: '250 غرام', short: '250 غرام', note: 'حجم مثالي لشخص واحد', price: 7000 },
+            { name: '500 غرام', short: '500 غرام', note: 'يكفي 1-2 شخص', price: 14000 },
+            { name: '750 غرام', short: '750 غرام', note: 'يكفي 2-3 أشخاص', price: 21000 },
+            { name: 'كيلو كامل', short: 'كيلو', note: 'وجبة عائلية لـ 3-4 أشخاص', price: 28000 }
+          ] },
+        { id: 'midye-jumbo', name: 'أحجام جامبو للطلبات الخاصة', img: 'img/midye.webp', ask: true,
+          desc: '1.5 كيلو للعائلات الكبيرة، 2 كيلو للتجمعات، 3 كيلو للحفلات. السعر والموعد بالتنسيق ويانا.' }
       ]
     },
     {
@@ -57,11 +76,13 @@ window.RESTAURANT = {
       items: [{ id: 'sushi', name: 'سوشي چي كفتة', img: 'img/sushi.webp', desc: '200 غرام، لفّة مقطّعة ويا صوصات.', price: 6000 }]
     },
     {
-      id: 'sauces', name: 'صوصات', img: 'img/sauce-pom.webp', desc: 'كل صوص بـ 500 دينار.',
+      id: 'sauces', name: 'صوصات', img: 'img/sauce-pom.webp', desc: 'الصوص ويا الطلب بـ 500 دينار، والبطل الكامل بـ 5,000.',
       items: [
         { id: 'sauce-sweet', name: 'حامض حلو', img: 'img/sauce-sweet.webp', desc: 'صوص حامض حلو.', price: 500 },
         { id: 'sauce-pom', name: 'دبس رمان', img: 'img/sauce-pom.webp', desc: 'دبس رمان، حامض وحلو.', price: 500 },
-        { id: 'sauce-hot', name: 'صوص حار', img: 'img/sauce-hot.webp', desc: 'للي يحب الحار.', price: 500 }
+        { id: 'sauce-hot', name: 'صوص حار', img: 'img/sauce-hot.webp', desc: 'للي يحب الحار.', price: 500 },
+        { id: 'bottle-pom', name: 'بطل دبس رمان', img: 'img/bottle-pom.webp', tall: true, qtyLabel: 'كم بطل تريد؟', desc: 'بطل كامل تاخذه للبيت.', price: 5000 },
+        { id: 'bottle-hot', name: 'بطل صوص حار', img: 'img/bottle-hot.webp', tall: true, qtyLabel: 'كم بطل تريد؟', desc: 'بطل كامل تاخذه للبيت.', price: 5000 }
       ]
     },
     {
@@ -72,11 +93,13 @@ window.RESTAURANT = {
       ]
     },
     {
-      id: 'drinks', name: 'مشروبات باردة', img: 'img/salgam.webp', desc: 'باردة ومنعشة ويا الكفتة.',
+      id: 'drinks', name: 'لبن ومشروبات', img: 'img/laban.webp', desc: 'لبن بارد بأربع نكهات، وشراب الشلغم التركي.',
       items: [
-        { id: 'shalgam', name: 'شراب شلغم', img: 'img/salgam.webp', desc: 'شراب الشلغم التركي.', price: 5000 },
-        { id: 'lemon', name: 'ليمون ساده', img: 'img/lemon.webp', desc: 'عصير ليمون بارد.', price: 500 },
-        { id: 'mint', name: 'ليمون ونعناع', img: 'img/mint.webp', desc: 'ليمون ويا نعناع طازج.', price: 500 }
+        { id: 'laban', qtyLabel: 'كم كوب تريد؟', name: 'لبن ساده', img: 'img/laban.webp', desc: 'لبن بارد على أصوله.', price: 500 },
+        { id: 'laban-lemon', qtyLabel: 'كم كوب تريد؟', name: 'لبن وليمون', img: 'img/laban-lemon.webp', desc: 'لبن بارد ويا عصرة ليمون.', price: 500 },
+        { id: 'laban-mint', qtyLabel: 'كم كوب تريد؟', name: 'لبن نعناع', img: 'img/laban-mint.webp', desc: 'لبن بارد ويا نعناع.', price: 500 },
+        { id: 'laban-lemon-mint', qtyLabel: 'كم كوب تريد؟', name: 'لبن ليمون ونعناع', img: 'img/laban-lemon-mint.webp', desc: 'لبن بارد ويا ليمون ونعناع.', price: 500 },
+        { id: 'shalgam', qtyLabel: 'كم كوب تريد؟', name: 'شراب شلغم', img: 'img/salgam.webp', desc: 'شراب الشلغم التركي.', price: 5000 }
       ]
     },
     {

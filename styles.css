@@ -100,7 +100,8 @@ svg.i{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-widt
 .price{font-size:15.5px;font-weight:800;line-height:1.6;color:var(--brand);font-variant-numeric:tabular-nums}
 .price.na{font-size:13.5px;font-weight:700;color:var(--muted)}
 .vlist{display:grid;grid-template-columns:1fr 1fr;gap:4px 6px;width:100%}
-.vlist>span{display:flex;flex-direction:column;padding:5px 9px;border-radius:10px;background:var(--tint);line-height:1.5}
+.vlist>span{display:flex;flex-direction:column;padding:5px 9px;border-radius:10px;background:var(--tint);line-height:1.5;border:1px solid transparent;transition:transform .14s var(--ease),background-color .15s,border-color .15s}
+.vlist>span:active{transform:scale(.95);background:#e3eadb;border-color:var(--brand)}
 .vlist>span>span{font-size:12px;font-weight:700;color:var(--ink-2)}
 .vlist b{font-size:13.5px;font-weight:800;white-space:nowrap;color:var(--brand);font-variant-numeric:tabular-nums}
 .has-v .desc{-webkit-line-clamp:1}
@@ -148,6 +149,8 @@ svg.i{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-widt
 /* Item sheet: picture, name, contents, price, choices, quantity */
 .it-img{aspect-ratio:16/10;max-height:240px;width:100%;background:var(--soft);overflow:hidden}
 .it-img img{width:100%;height:100%;object-fit:cover}
+.it-img.tall{aspect-ratio:1/1;max-height:min(360px,100vw)}
+.it-img.tall img{object-position:center 18%}
 .pad{padding:18px 20px 22px}
 .pad h2{font-size:23px;font-weight:900;line-height:1.4}
 .contains{margin-top:10px}
@@ -202,10 +205,78 @@ svg.i{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-widt
 
 /* ---------- Checkout ---------- */
 .page{padding:0 16px}
+/* Checkout and sent pages fill the screen, so the main button sits at the bottom even when the order is short. */
+#view-co,#view-sent{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+#co{flex:1;display:flex;flex-direction:column}
+#co .submit,#view-sent .submit{margin-top:auto}
+#co .step,#view-sent>.blk:last-of-type{margin-bottom:12px}
 .co-top{display:flex;align-items:center;gap:12px;padding:14px 0 6px}
 .back{flex:none;width:42px;height:42px;border-radius:50%;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;transition:transform .14s var(--ease)}
 .back:active{transform:scale(.92)}
 .co-top h1{font-size:22px;font-weight:900;line-height:1.5}
+.co-ttl{flex:1;min-width:0}
+.co-sub{font-size:13px;line-height:1.6;color:var(--muted)}
+/* Step meter: three bars, filled up to the current step */
+.steps{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:6px 0 0}
+.steps li{font-size:12.5px;font-weight:700;line-height:1.6;color:var(--muted);transition:color .25s}
+.steps li::before{content:"";display:block;height:4px;border-radius:2px;background:var(--line);margin-bottom:5px;transition:background-color .3s var(--ease)}
+.steps li.on{color:var(--brand)}
+.steps li.on::before,.steps li.done::before{background:var(--brand)}
+.step.fwd{animation:stepF .26s var(--ease)}
+.step.bwd{animation:stepB .26s var(--ease)}
+@keyframes stepF{from{opacity:0;transform:translateX(-16px)}}
+@keyframes stepB{from{opacity:0;transform:translateX(16px)}}
+.blk .lines{padding:0}
+.more{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;margin-top:6px;padding:11px;border-radius:14px;border:1.5px dashed var(--line-in);font-size:14.5px;font-weight:700;line-height:1.6;color:var(--brand);transition:background-color .15s,transform .14s var(--ease)}
+.more:active{transform:scale(.98);background:var(--tint)}
+.kv div{display:flex;justify-content:space-between;gap:14px;padding:7px 0;font-size:14.5px;line-height:1.6}
+.kv div+div{border-top:1px solid var(--line)}
+.kv dt{flex:none;color:var(--muted)}
+.kv dd{min-width:0;text-align:end;font-weight:700;overflow-wrap:anywhere}
+.ebar{display:flex;align-items:center;gap:10px;margin-top:12px;padding:10px 12px 10px 14px;border-radius:14px;background:#fff4d6;color:#5c4004;font-size:13.5px;font-weight:700;line-height:1.6}
+.ebar span{flex:1;font-variant-numeric:tabular-nums}
+.ebar.late{background:#fde8e6;color:#7a1a12}
+.ebar button{flex:none;padding:5px 12px;border-radius:999px;background:#fff;font-size:13px;font-weight:700;color:var(--ink)}
+.cta.split{justify-content:space-between}
+.cta.danger{background:var(--bad)}
+.cta.soft{background:var(--soft);color:var(--ink)}
+.del-note{margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--soft);font-size:13px;line-height:1.7;color:var(--ink-2)}
+/* After sending */
+.sent{text-align:center;padding:24px 16px 18px}
+.badge{display:grid;place-items:center;width:64px;height:64px;margin:0 auto 10px;border-radius:50%;background:var(--ok);color:#fff;animation:pop .45s var(--ease)}
+.badge svg.i{width:32px;height:32px;stroke-width:2.6}
+.badge.off{background:var(--bad)}
+.badge.off svg.i{transform:rotate(45deg)}
+.blk.sent h2{font-size:21px;font-weight:900;line-height:1.5;margin:0}
+.s-no{margin-top:2px;font-size:15px;line-height:1.6;color:var(--muted)}
+.s-no b{color:var(--ink);font-size:17px;font-weight:900}
+.s-p{margin-top:8px;font-size:14px;line-height:1.7;color:var(--ink-2)}
+.ghost{display:inline-flex;align-items:center;gap:8px;margin-top:12px;padding:9px 16px;border-radius:999px;background:var(--soft);font-size:14px;font-weight:700;line-height:1.6;color:var(--brand);transition:transform .14s var(--ease)}
+.ghost:active{transform:scale(.96)}
+.win-h{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
+.blk .win-h h2{margin:0}
+.timer{font-size:20px;font-weight:900;line-height:1.4;color:var(--cta);direction:ltr}
+.bar{height:6px;border-radius:3px;background:var(--soft);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--cta);transform-origin:right;transition:transform 1s linear}
+.win-p{margin-top:10px;font-size:13.5px;line-height:1.7;color:var(--muted)}
+.win-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.btn2{min-height:50px;padding:10px 12px;border-radius:14px;border:1.5px solid var(--brand);color:var(--brand);font-size:15px;font-weight:800;line-height:1.6;text-align:center;transition:transform .14s var(--ease),background-color .15s}
+.btn2:active{transform:scale(.97);background:var(--tint)}
+.btn2.bad{border-color:var(--bad);color:var(--bad)}
+.btn2.bad:active{background:#fdecea}
+.late p{font-size:14px;line-height:1.7;color:var(--ink-2)}
+.late .row{margin-top:10px;padding:10px 0 0;border-top:1px solid var(--line)}
+.cx{padding:24px 20px 10px}
+.cx h2{font-size:21px;font-weight:900;line-height:1.5}
+.cx p{margin-top:6px;font-size:14.5px;line-height:1.7;color:var(--ink-2)}
+.last-pill{display:flex;align-items:center;gap:10px;margin:14px 16px 0;padding:10px 14px;border-radius:14px;background:var(--brand);color:#fff;font-size:13.5px;font-weight:700;line-height:1.6;transition:transform .14s var(--ease)}
+.last-pill:active{transform:scale(.98)}
+.last-pill .lp-t{flex:1;min-width:0}
+/* Choices with a note under the name (serves how many) */
+.vopt .vn{flex:1;display:flex;flex-direction:column}
+.vopt .vn small{font-size:12.5px;font-weight:400;color:var(--muted);line-height:1.5}
+/* Ask-on-WhatsApp items (no fixed price) */
+.ask{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:700;color:var(--brand)}
 .blk{margin-top:12px;padding:16px;background:var(--card);border:1px solid var(--line);border-radius:20px}
 .blk h2{font-size:16.5px;font-weight:800;line-height:1.6;margin-bottom:12px}
 .blk h2 small{font-size:13px;font-weight:400;color:var(--muted)}
@@ -256,7 +327,8 @@ textarea.inp{min-height:82px;resize:none}
 .brk .tot{margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:18px;font-weight:900}
 .brk span:last-child{font-variant-numeric:tabular-nums;text-align:end}
 .submit{position:sticky;bottom:0;z-index:5;margin:12px -16px 0;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:var(--bg);box-shadow:0 -1px 0 var(--line)}
-.cta.wa{width:100%;background:var(--brand)}
+.submit .cta{width:100%}
+.cta.wa{background:var(--brand)}
 .hint{font-size:12.5px;line-height:1.6;color:var(--muted);text-align:center;margin-top:6px}
 
 @media (max-width:359px){.pic{width:84px;height:84px}.card-main{gap:10px}.vlist>span{padding:4px 7px}.vlist b{font-size:12.5px}}
