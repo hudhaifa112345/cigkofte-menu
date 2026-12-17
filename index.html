@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f7f6f2">
+<title>چي كفتة – المنيو</title>
+<meta name="description" content="منيو چي كفتة: اطلب من الطاولة أو توصيل، والطلب يوصل على واتساب.">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="canonical" href="https://hudhaifa112345.github.io/cigkofte-menu/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_IQ">
+<meta property="og:site_name" content="چي كفتة">
+<meta property="og:title" content="منيو چي كفتة – اطلب على واتساب">
+<meta property="og:description" content="شوف المنيو واطلب من الطاولة أو توصيل، والطلب يوصل على واتساب.">
+<meta property="og:url" content="https://hudhaifa112345.github.io/cigkofte-menu/">
+<meta property="og:image" content="https://hudhaifa112345.github.io/cigkofte-menu/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="fonts/thmanyahsans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/thmanyahsans-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<svg class="sprite" width="0" height="0" aria-hidden="true">
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-loc" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="7"/></symbol>
+</svg>
+
+<div class="wrap">
+  <!-- ===== Menu view ===== -->
+  <div id="view-menu">
+    <header class="hero">
+      <div class="cover">
+        <img id="cover-img" alt="" fetchpriority="high">
+        <a class="cv-btn s" id="wa-top" target="_blank" rel="noopener">واتساب</a>
+        <button type="button" class="cv-btn e" id="share">مشاركة</button>
+      </div>
+      <div class="id">
+        <div class="logo"><img id="logo" alt="" width="80" height="80"></div>
+        <div class="ttl"><h1 id="r-name"></h1><p class="br" id="r-branch"></p></div>
+      </div>
+      <div class="info">
+        <span class="pill open" id="r-open">مفتوح الآن</span>
+        <span class="pill"><svg class="i"><use href="#i-clock"/></svg><bdi id="r-hours"></bdi></span>
+        <a class="pill wide" id="r-addr" target="_blank" rel="noopener"><svg class="i"><use href="#i-pin"/></svg><span></span></a>
+        <a class="pill wide tel" id="r-tel"><svg class="i"><use href="#i-phone"/></svg><bdi></bdi></a>
+      </div>
+    </header>
+
+    <div class="seg seg-m" role="group" aria-label="نوع الطلب"></div>
+
+    <label class="search"><span class="sr">ابحث في المنيو</span>
+      <svg class="i"><use href="#i-search"/></svg>
+      <input type="search" id="q" placeholder="ابحث في المنيو" autocomplete="off" enterkeyhint="search" maxlength="40">
+    </label>
+    <div class="tags" role="group" aria-label="تصفية" id="tags"></div>
+
+    <div id="carousels"></div>
+
+    <div class="cats" id="cats"><nav class="cats-row" id="cats-row" aria-label="أقسام المنيو"></nav></div>
+    <main id="menu"></main>
+  </div>
+
+  <!-- ===== Checkout view ===== -->
+  <div id="view-co" class="page" hidden>
+    <a class="back" href="#">العودة إلى المنيو <span aria-hidden="true">←</span></a>
+    <h1>إتمام الطلب</h1>
+    <p class="sub" id="co-sub"></p>
+    <form id="co" novalidate>
+      <h2>نوع الطلب</h2>
+      <div class="seg" role="group" aria-label="نوع الطلب"></div>
+
+      <h2>طلبك</h2>
+      <div class="box"><ul class="sum-l" id="co-lines"></ul></div>
+
+      <h2>بياناتك</h2>
+      <label class="fld" id="f-name"><span>الاسم</span><input class="inp" name="name" autocomplete="name" maxlength="60" required><em class="err-t">اكتب اسمك.</em></label>
+      <div class="fld" id="f-phone"><span id="ph-l">الهاتف</span>
+        <div class="ph-row"><span class="dial" id="cc"></span><input class="inp" name="phone" type="tel" inputmode="tel" autocomplete="tel-national" maxlength="14" aria-labelledby="ph-l" required></div>
+        <em class="err-t">رقم الهاتف لازم يكون عراقي، مثل 07701234567.</em></div>
+
+      <div id="pickup-f">
+        <label class="fld"><span>رقم الطاولة <small>(اختياري)</small></span><input class="inp" name="table" inputmode="numeric" maxlength="3" autocomplete="off"></label>
+      </div>
+
+      <div id="delivery-f" hidden>
+        <div class="fld"><span>موقع التوصيل <small>(اختياري)</small></span>
+          <div class="loc"><button type="button" id="geo"><svg class="i"><use href="#i-loc"/></svg>استخدم موقعي الحالي</button><span class="got" id="geo-st" role="status"></span></div>
+        </div>
+        <label class="fld" id="f-addr"><span>العنوان</span><textarea class="inp" name="address" rows="2" maxlength="200" placeholder="المنطقة، المحلة، الزقاق، الدار"></textarea><em class="err-t">اكتب عنوان التوصيل.</em></label>
+        <label class="fld"><span>علامة مميزة <small>(اختياري)</small></span><input class="inp" name="landmark" maxlength="100" placeholder="قرب الجامع، يم الصيدلية…"></label>
+      </div>
+
+      <h2>طريقة الدفع</h2>
+      <div class="radios" id="pay"></div>
+
+      <label class="fld notes-f"><span>ملاحظات الطلب <small>(اختياري)</small></span><textarea class="inp" name="notes" rows="2" maxlength="200"></textarea></label>
+
+      <h2>الملخص</h2>
+      <div class="box"><div class="brk" id="sum"></div></div>
+
+      <div class="submit">
+        <button class="cta" type="submit" id="send" disabled></button>
+        <p class="hint" id="co-hint">الدفع عند استلام طلبك. يفتح واتساب والطلب مكتوب جاهز.</p>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="cartbar" id="cartbar"><button type="button" id="cartbar-btn"><span class="lbl"><span class="n" id="cb-n">0</span>عرض الطلب</span><span id="cb-t"></span></button></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<dialog class="sheet" id="item-sheet" aria-labelledby="it-h">
+  <button type="button" class="x" data-close aria-label="إغلاق">×</button>
+  <div class="body" id="it-body"></div>
+  <div class="foot">
+    <div class="qty"><button type="button" id="it-minus" aria-label="إنقاص">−</button><b id="it-qty">1</b><button type="button" id="it-plus" aria-label="زيادة">+</button></div>
+    <button type="button" class="cta" id="it-add"></button>
+  </div>
+</dialog>
+
+<dialog class="sheet" id="cart-sheet" aria-labelledby="cart-h">
+  <button type="button" class="x" data-close aria-label="إغلاق">×</button>
+  <h2 class="t" id="cart-h">طلبك</h2>
+  <div class="body cl"><ul id="cart-lines"></ul><p class="small">السعر النهائي والتوصيل يتأكدون على واتساب.</p></div>
+  <div class="foot"><a class="cta" id="to-co" href="#checkout"></a></div>
+</dialog>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
