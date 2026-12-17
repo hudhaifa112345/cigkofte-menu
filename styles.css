@@ -36,19 +36,23 @@ svg.i{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-widt
 .id{position:relative;display:flex;gap:14px;margin:-44px 16px 0;align-items:flex-start}
 .logo{flex:none;width:88px;height:88px;border-radius:20px;background:#000;border:4px solid #fff;box-shadow:0 4px 16px rgba(20,26,15,.18);overflow:hidden}
 .logo img{width:100%;height:100%;object-fit:cover;border-radius:16px}
-.ttl{flex:1;min-width:0;padding-top:56px}
-.ttl h1{font-size:24px;font-weight:800;line-height:1.5}
-.ttl .br{margin-top:2px;font-size:14px;line-height:1.6;color:var(--muted)}
-.info{display:flex;flex-wrap:wrap;gap:8px;margin:14px 16px 0}
-.pill{display:inline-flex;align-items:center;gap:6px;padding:3px 11px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:13.5px;line-height:1.7;color:var(--ink-2)}
-.pill.open{background:#e4f6ec;border-color:transparent;color:var(--ok);font-weight:700}
-.pill.open::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
-.pill svg.i{width:16px;height:16px;color:var(--muted)}
-.pill.wide{width:100%;border-radius:14px;padding:7px 12px}
-.pill.call{justify-content:center;color:var(--brand);font-weight:700;transition:transform .14s var(--ease)}
-.pill.call svg.i{color:var(--brand)}
-.pill.call:active{transform:scale(.98)}
-.pill bdi{direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums}
+/* Name, subline and status share one column, one start edge and one type scale (24 / 14 / 14). */
+.ttl{flex:1;min-width:0;padding-top:52px}
+.ttl h1{font-size:24px;font-weight:800;line-height:1.4}
+.ttl .br{font-size:14px;line-height:1.6;color:var(--ink-2)}
+.st{display:flex;align-items:center;flex-wrap:wrap;gap:0 8px;margin-top:2px;font-size:14px;line-height:1.6;color:var(--muted)}
+.st .open{display:inline-flex;align-items:center;gap:6px;color:var(--ok);font-weight:700}
+.st .open::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.st .open+.hrs::before{content:"·";margin-inline-end:8px;color:var(--muted)}
+/* Address and phone: one card, two rows, same size and icon column. */
+.info{margin:16px 16px 0;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.row{display:flex;align-items:center;gap:10px;padding:11px 14px;font-size:14px;line-height:1.6;color:var(--ink-2)}
+.row+.row{border-top:1px solid var(--line)}
+.row svg.i{width:18px;height:18px;color:var(--muted)}
+.row.call{color:var(--brand);font-weight:700;transition:background-color .15s}
+.row.call svg.i{color:var(--brand)}
+.row.call bdi{margin-inline-start:auto;direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums}
+.row.call:active{background:var(--tint)}
 
 /* ---------- Order type, search ---------- */
 .seg{position:relative;display:grid;grid-template-columns:1fr 1fr;padding:4px;background:#ebe9e1;border-radius:14px;isolation:isolate}
@@ -263,7 +267,7 @@ textarea.inp{min-height:82px;resize:none}
 @keyframes pop{40%{transform:scale(1.25)}}
 @media (hover:hover) and (pointer:fine){
   .cats-row a:hover:not(.on){background:var(--soft)}
-  .pill.wide:hover{border-color:#d8d5ca}
+  .row.call:hover{background:var(--tint)}
   .add:hover,.cta:hover{filter:brightness(1.07)}
   .card:hover{border-color:#d8d5ca}
 }

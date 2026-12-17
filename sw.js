@@ -2,8 +2,8 @@
    Pictures and fonts: from the phone first (they rarely change; bump VERSION when they do).
    Page, prices and code: from the network first, so price changes show; the phone copy is used
    if the network is down or slower than 4 seconds. Same-origin GET only; nothing else is touched. */
-const VERSION = 'menu-v6';
-const CORE = ['./', 'index.html', 'styles.css?v=6', 'app.js?v=6', 'data.js?v=6', 'fonts/tm-Regular.woff2', 'fonts/tm-Bold.woff2', 'img/cover.webp', 'assets/logo.webp'];
+const VERSION = 'menu-v7';
+const CORE = ['./', 'index.html', 'styles.css?v=7', 'app.js?v=7', 'data.js?v=7', 'fonts/tm-Regular.woff2', 'fonts/tm-Bold.woff2', 'img/cover.webp', 'assets/logo.webp'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(VERSION).then((c) => c.addAll(CORE)).then(() => self.skipWaiting()));
